@@ -1,5 +1,8 @@
 import React from 'react';
-import { LayoutDashboard, Package, ShoppingBag, Truck, Users, Scissors, X } from 'lucide-react';
+import { 
+  LayoutDashboard, Package, ShoppingBag, Truck, Users, 
+  Scissors, Layers, Shirt, X 
+} from 'lucide-react';
 import { useStore } from '../contexts/StoreContext';
 
 const Sidebar = ({ mobile, onClose }) => {
@@ -8,6 +11,10 @@ const Sidebar = ({ mobile, onClose }) => {
   const navItems = [
     { id: 'dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
     { id: 'products', label: 'Produits', icon: Package },
+    { id: 'variants', label: 'Tailles & couleurs', icon: Shirt },
+    { id: 'fabric', label: 'Stock tissus', icon: Scissors },
+    { id: 'custom-orders', label: 'Commandes sur mesure', icon: Scissors },
+    { id: 'models', label: 'Modèles types', icon: Layers },
     { id: 'sales', label: 'Ventes', icon: ShoppingBag },
     { id: 'suppliers', label: 'Fournisseurs', icon: Truck },
     { id: 'clients', label: 'Clients', icon: Users },
@@ -26,7 +33,7 @@ const Sidebar = ({ mobile, onClose }) => {
             <Scissors size={28} />
             <div>
               <h1 className="text-xl font-bold">Atelier Mode</h1>
-              <p className="text-xs text-amber-200">Gestion complète</p>
+              <p className="text-xs text-amber-200">Sénégal · Couture</p>
             </div>
           </div>
           {mobile && (
@@ -37,7 +44,7 @@ const Sidebar = ({ mobile, onClose }) => {
         </div>
       </div>
 
-      <nav className="flex-1 p-4 space-y-1">
+      <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
         {navItems.map((item) => (
           <button
             key={item.id}
@@ -49,14 +56,14 @@ const Sidebar = ({ mobile, onClose }) => {
             }`}
           >
             <item.icon size={20} />
-            <span>{item.label}</span>
+            <span className="text-sm">{item.label}</span>
           </button>
         ))}
       </nav>
 
       <div className="p-4 border-t border-amber-700 text-xs text-amber-200">
         <p>© 2026 Atelier Mode</p>
-        <p>Version 2.0.0</p>
+        <p>Version 3.0.0</p>
       </div>
     </div>
   );
